@@ -75,7 +75,8 @@ cat > "$TMPDIR/header.tex" <<'TEXEOF'
       \else\usebox{\pandoc@box}%
       \fi}%
   \else
-    \setkeys{Gin}{width=\linewidth,height=0.78\textheight,keepaspectratio}%
+    % pandoc loads graphicx only when the document has images, so guard the fallback.
+    \@ifpackageloaded{graphicx}{\setkeys{Gin}{width=\linewidth,height=0.78\textheight,keepaspectratio}}{}%
   \fi}
 \makeatother
 TEXEOF
