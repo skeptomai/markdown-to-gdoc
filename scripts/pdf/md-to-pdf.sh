@@ -83,6 +83,7 @@ TEXEOF
 
 echo "==> Converting to PDF with pandoc + lualatex..."
 pandoc "$TMPDIR/input.md" \
+    --from=markdown+lists_without_preceding_blankline \
     --include-in-header="$TMPDIR/header.tex" \
     -o "$OUTPUT" \
     --pdf-engine=lualatex \
